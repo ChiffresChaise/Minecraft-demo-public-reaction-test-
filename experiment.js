@@ -155,7 +155,6 @@ function startExperiment(participant) {
       one[prefix+'_korrekt']=valid?.correct??'';
       one[prefix+'_versuche']=rows.length;
       one[prefix+'_timeouts']=rows.filter(r=>r.status==='timeout').length;
-      one[prefix+'_fruehe_eingaben']=rows.filter(r=>r.status==='premature').length;
     });
     return [one];
   }
