@@ -1,28 +1,21 @@
-# Gaming und visuelle Aufmerksamkeit – Pilotprototyp 3
+# Gaming und visuelle Aufmerksamkeit – Prototyp V4
 
-## Neu in Version 3
-- Fragen nach Seh- und motorischen Einschränkungen **entfernt**.
-- Nach den Testtrials erscheint eine **freiwillige Qualitätsfrage** zu technischen, äußeren oder anderen Störungen (inklusive Mehrfachkategorie).
-- Bei angegebenen Schwierigkeiten erscheint optional ein kurzes Textfeld (max. 350 Zeichen). Keine Namen oder Diagnosen eingeben.
-- `disruption_type` und `disruption_details` werden in die CSV geschrieben, zusammen mit den sechs Testtrials. Die Störungsangaben sind **pro Person**, wiederholt in jeder Trialzeile – nicht einzelne Messungen je Trial.
-- Kein automatischer Upload. Daten werden nur lokal beim Teilnehmer als CSV heruntergeladen.
+Browserexperiment mit zwei Übungstrials, sechs Testbildern, Einwilligung, Fragebogen und Abschlussfrage. Keine externe Datenspeicherung.
 
-## Auf GitHub Pages aktualisieren
-Im bestehenden GitHub-Repository im Branch `main` die Dateien `index.html`, `experiment.js`, `style.css` und diese `README.md` durch die Versionen aus dem ZIP ersetzen. Der `stimuli/`-Ordner ist unverändert. In GitHub unter Settings → Pages muss `main` und `/(root)` eingestellt sein. Nach Veröffentlichung ggf. Browser mit Cmd+Shift+R hart aktualisieren.
+## Neu in Version 4
+- Aliasfrage entfernt; Minecraft-Erfahrung bleibt vorläufig bestehen.
+- Maximal 60 Sekunden pro Versuch. Nach Zeitüberschreitung erscheint eine Erinnerung an F/J; auf Wunsch wird dasselbe Bild neu gestartet.
+- Tastendrücke unter 150 ms erzeugen den Hinweis „Vertippt?“ und erlauben eine Wiederholung.
+- Alle Versuche, inklusive vorzeitiger Eingaben, Timeouts und Wiederholungen, werden im Long-CSV protokolliert.
+- Ein zusätzlicher Wide-CSV-Export enthält eine Zeile pro Person und Spalten für jedes Testbild. Der Wide-Export verwendet pro Bild die erste gültige Antwort, sofern vorhanden, und zeigt Anzahl der Versuche/Timeouts/frühen Antworten.
+- Automatische Datenübertragung ist **nicht implementiert und deaktiviert** (`dataTransmissionEnabled: false`). Eine spätere Datenbankanbindung kann optional ergänzt werden.
 
-## Interpretation der Abschlussfrage
-- `none`: keine Schwierigkeiten berichtet
-- `technical`: technische Schwierigkeiten
-- `external`: äußere Störungen
-- `multiple`: technische und äußere Störungen
-- `other`: andere Schwierigkeiten
-- `no_answer`: keine Angabe / Frage übersprungen
+## GitHub Pages aktualisieren
+Alle Dateien und den Ordner `stimuli` aus diesem Paket direkt in das Hauptverzeichnis des bestehenden Repository-Branches `main` hochladen und gleichnamige Dateien überschreiben (Commit changes). Der Site-Pfad bleibt unverändert.
 
-Die Variable beschreibt **subjektiv berichtete** Schwierigkeiten. Sie misst keinen tatsächlichen Hardwarefehler und ist kein automatischer Ausschlussgrund. Die Freitextantworten vor der Datenanalyse prüfen und datensparsam behandeln.
-
-## Vor tatsächlicher Datenerhebung
-- Forschungsdesign, Stimuli, Randomisierung und Auswertung festlegen.
-- Mit Lehrperson/Uni Datenschutztext, Verantwortlichkeit, Cloud-Datenhaltung, ggf. Ethik prüfen.
-- Eine spätere Supabase-Anbindung separat, abgesichert und mit Testdaten erproben.
-- Pilotlauf auf mehreren Geräten und Browsern.
-- Demo-Studieninformation ist keine fertige Einwilligungs-/Datenschutzerklärung.
+## Methodische Hinweise
+- 60 Sekunden und 150 ms sind vorläufige Pilotwerte; für die finale Studie festlegen und begründen.
+- Wiederholte Bilder können Erinnerungseffekte erzeugen; Auswertung des ersten Versuchs getrennt betrachten.
+- Im Mini-Prototyp sind Stimuli und Bedingungen noch nicht vollständig balanciert.
+- Die CSV enthält Selbstberichte und experimentelle Daten; nicht öffentlich ins Repository hochladen.
+- Teilnahmeinformation ist Platzhalter für die technische Demo, nicht für die reale Datenerhebung freigegeben.
