@@ -74,30 +74,30 @@ function startExperiment(participant) {
           });
         }
       },
-      {type:jsPsychHtmlButtonResponse,
-        stimulus: `
-  <div class="intro">
-    <h2>Die Bearbeitungszeit ist abgelaufen.</h2>
+      {
+{
+  timeline: [
+    {
+      type: jsPsychHtmlButtonResponse,
+      stimulus: `
+        <div class="intro">
+          <h2>Die Bearbeitungszeit ist abgelaufen.</h2>
 
-    <p>Nach 60 Sekunden wurde dieser Versuch unterbrochen.</p>
+          <p>Nach 60 Sekunden wurde dieser Versuch unterbrochen.</p>
 
-    <p>
-      <b>F</b> = Figur vorhanden<br>
-      <b>J</b> = Figur nicht vorhanden
-    </p>
+          <p>
+            <b>F</b> = Figur vorhanden<br>
+            <b>J</b> = Figur nicht vorhanden
+          </p>
 
-    <p>Du kannst dasselbe Bild erneut bearbeiten.</p>
-  </div>
-`,
-        choices:['Bild erneut versuchen'],
-        conditional_function:()=>lastStatus!=='valid'
-      },
-      ...(phase==='practice'?[{type:jsPsychHtmlKeyboardResponse,
-        stimulus:()=>{const d=jsPsych.data.get().filter({phase:'practice'}).last(1).values()[0];return `<p style="font-size:1.5rem">${d.correct?'Richtig ✓':'Nicht richtig – beim nächsten Mal!'}</p>`;},
-        choices:'NO_KEYS',trial_duration:750,conditional_function:()=>lastStatus==='valid'}]:[])
-    ], loop_function:()=>lastStatus!=='valid'};
-    timeline.push(singleAttempt);
-  }
+          <p>Du kannst dasselbe Bild erneut bearbeiten.</p>
+        </div>
+      `,
+      choices: ['Bild erneut versuchen']
+    }
+  ],
+  conditional_function: () => lastStatus === 'timeout'
+},
   addSceneTrial(scenes[0],'clean','practice',0);
   addSceneTrial(scenes[1],'clean','practice',0);
   timeline.push({type:jsPsychHtmlKeyboardResponse,stimulus:'<h2>Jetzt beginnt die Testphase.</h2><p>F = Figur vorhanden · J = keine Figur</p><p>Leertaste drücken, um zu starten.</p>',choices:[' ']});
