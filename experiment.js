@@ -1,5 +1,5 @@
 /* Experiment V4 – reine Browserdemo, KEIN Serverupload. */
-const CONFIG = Object.freeze({ minReactionMs: 150, maxTrialMs: 60000, dataTransmissionEnabled: false });
+const CONFIG = Object.freeze({ maxTrialMs: 60000, dataTransmissionEnabled: false });
 const consentForm = document.getElementById('consent-form');
 const surveyForm = document.getElementById('survey-form');
 let consentGiven = false;
@@ -45,7 +45,7 @@ function startExperiment(participant) {
     on_finish: ()=>showDownloadScreen()});
   const timeline = [];
   timeline.push({type:jsPsychPreload, images:scenes.map(s=>s.file)});
-  timeline.push({type:jsPsychHtmlButtonResponse,stimulus:`<div class="intro"><h1>Die Aufgabe</h1><p>Drücke <kbd>F</kbd>, wenn die <b>grüne, pixelige Figur</b> sichtbar ist, sonst <kbd>J</kbd>.</p><p>Antworte möglichst schnell und korrekt. Nach 60 Sekunden wird ein Hinweis angezeigt. Eingaben unter ${CONFIG.minReactionMs} ms gelten als vermutlich unbeabsichtigt und können wiederholt werden.</p><p class="hint">Zwei Übungstrials und sechs Testbilder.</p></div>`, choices:['Übungsphase starten']});
+  timeline.push({type:jsPsychHtmlButtonResponse,stimulus:`<div class="intro"><h1>Die Aufgabe</h1><p>Drücke <kbd>F</kbd>, wenn die <b>grüne, pixelige Figur</b> sichtbar ist, sonst <kbd>J</kbd>.</p><p>Antworte möglichst schnell und korrekt. Nach 60 Sekunden wird ein Hinweis angezeigt.</p><p class="hint">Zwei Übungstrials und sechs Testbilder.</p></div>`, choices:['Übungsphase starten']});
   // Jeder Versuch (auch Wiederholungen und Timeouts) erhält einen eigenen Logeintrag.
   function addSceneTrial(scene, condition, phase, trialNumber) {
     let attempt = 0;
@@ -57,8 +57,7 @@ function startExperiment(participant) {
         on_finish(data) {
           attempt += 1;
           const timedOut = data.response===null;
-          const premature = !timedOut && data.rt!==null && data.rt<CONFIG.minReactionMs;
-          lastStatus = timedOut ? 'timeout' : premature ? 'premature' : 'valid';
+          lastStatus = timedOut ? 'timeout' : 'valid';
           data.status=lastStatus;
           data.attempt=attempt;
           data.is_repeat=attempt>1;
@@ -76,7 +75,20 @@ function startExperiment(participant) {
         }
       },
       {type:jsPsychHtmlButtonResponse,
-        stimulus:()=>lastStatus==='timeout' ? `<div class="intro"><h2>Die Bearbeitungszeit ist abgelaufen.</h2><p>Nach 60 Sekunden wurde dieser Versuch unterbrochen.</p><p><b>F</b> = Figur vorhanden · <b>J</b> = Figur nicht vorhanden</p><p>Du kannst dasselbe Bild erneut bearbeiten. Der Zeitüberschreitungsversuch bleibt im Datensatz erhalten.</p></div>` : `<div class="intro"><h2>Vertippt?</h2><p>Deine Eingabe erfolgte in weniger als ${CONFIG.minReactionMs} Millisekunden. Bitte versuche es erneut.</p><p><b>F</b> = Figur vorhanden · <b>J</b> = Figur nicht vorhanden</p><p>Auch diese frühe Eingabe wird separat protokolliert.</p></div>`,
+        stimulus: `
+  <div class="intro">
+    <h2>Die Bearbeitungszeit ist abgelaufen.</h2>
+
+    <p>Nach 60 Sekunden wurde dieser Versuch unterbrochen.</p>
+
+    <p>
+      <b>F</b> = Figur vorhanden<br>
+      <b>J</b> = Figur nicht vorhanden
+    </p>
+
+    <p>Du kannst dasselbe Bild erneut bearbeiten.</p>
+  </div>
+`,
         choices:['Bild erneut versuchen'],
         conditional_function:()=>lastStatus!=='valid'
       },
