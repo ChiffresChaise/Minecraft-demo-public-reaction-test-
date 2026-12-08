@@ -47,57 +47,118 @@ function startExperiment(participant) {
   timeline.push({type:jsPsychPreload, images:scenes.map(s=>s.file)});
   timeline.push({type:jsPsychHtmlButtonResponse,stimulus:`<div class="intro"><h1>Die Aufgabe</h1><p>Drücke <kbd>F</kbd>, wenn die <b>grüne, pixelige Figur</b> sichtbar ist, sonst <kbd>J</kbd>.</p><p>Antworte möglichst schnell und korrekt. Nach 60 Sekunden wird ein Hinweis angezeigt.</p><p class="hint">Zwei Übungstrials und sechs Testbilder.</p></div>`, choices:['Übungsphase starten']});
   // Jeder Versuch (auch Wiederholungen und Timeouts) erhält einen eigenen Logeintrag.
-  function addSceneTrial(scene, condition, phase, trialNumber) {
-    let attempt = 0;
-    let lastStatus = 'valid';
-    const singleAttempt = { timeline: [
-      {type:jsPsychHtmlKeyboardResponse, stimulus:'<div class="fixation">+</div>', choices:'NO_KEYS', trial_duration:500},
-      {type:jsPsychHtmlKeyboardResponse, stimulus:imageHtml(scene,condition), choices:['f','j'], trial_duration:CONFIG.maxTrialMs,
-        data:{phase,scene_id:scene.id,condition,target_present:scene.target,correct_key:scene.target?'f':'j',trial_number:trialNumber},
-        on_finish(data) {
-          attempt += 1;
-          const timedOut = data.response===null;
-          lastStatus = timedOut ? 'timeout' : 'valid';
-          data.status=lastStatus;
-          data.attempt=attempt;
-          data.is_repeat=attempt>1;
-          data.correct=lastStatus==='valid' && data.response===data.correct_key;
-          data.omission=timedOut;
-          data.false_alarm=!data.target_present&&data.response==='f';
-          data.miss=data.target_present&&data.response!=='f';
-          if (phase==='test') attemptLogs.push({
-            ...participant, phase, trial_number:trialNumber, attempt, is_repeat:attempt>1,
-            scene_id:scene.id, condition, target_present:scene.target,
-            correct_key:data.correct_key, response:data.response??'', rt:data.rt??'',
-            correct:data.correct, status:lastStatus, omission:data.omission,
-            false_alarm:data.false_alarm, miss:data.miss
-          });
-        }
+  
+function addSceneTrial(scene, condition, phase, trialNumber) {
+  let attempt = 0;
+  let lastStatus = 'valid';
+
+  const singleAttempt = {
+    timeline: [
+      {
+        type: jsPsychHtmlKeyboardResponse,
+        stimulus: '<div class="fixation">+</div>',
+        choices: 'NO_KEYS',
+        trial_duration: 500
       },
       {
-{
-  timeline: [
-    {
-      type: jsPsychHtmlButtonResponse,
-      stimulus: `
-        <div class="intro">
-          <h2>Die Bearbeitungszeit ist abgelaufen.</h2>
+        type: jsPsychHtmlKeyboardResponse,
+        stimulus: imageHtml(scene, condition),
+        choices: ['f', 'j'],
+        trial_duration: CONFIG.maxTrialMs,
+        data: {
+          phase,
+          scene_id: scene.id,
+          condition,
+          target_present: scene.target,
+          correct_key: scene.target ? 'f' : 'j',
+          trial_number: trialNumber
+        },
+        on_finish(data) {
+          attempt += 1;
 
-          <p>Nach 60 Sekunden wurde dieser Versuch unterbrochen.</p>
+          const timedOut = data.response === null;
+          lastStatus = timedOut ? 'timeout' : 'valid';
 
-          <p>
-            <b>F</b> = Figur vorhanden<br>
-            <b>J</b> = Figur nicht vorhanden
-          </p>
+          data.status = lastStatus;
+          data.attempt = attempt;
+          data.is_repeat = attempt > 1;
+          data.correct = !timedOut && data.response === data.correct_key;
+          data.omission = timedOut;
+          data.false_alarm = !data.target_present && data.response === 'f';
+          data.miss = data.target_present && data.response !== 'f';
 
-          <p>Du kannst dasselbe Bild erneut bearbeiten.</p>
-        </div>
-      `,
-      choices: ['Bild erneut versuchen']
-    }
-  ],
-  conditional_function: () => lastStatus === 'timeout'
-},
+          if (phase === 'test') {
+            attemptLogs.push({
+              ...participant,
+              phase,
+              trial_number: trialNumber,
+              attempt,
+              is_repeat: attempt > 1,
+              scene_id: scene.id,
+              condition,
+              target_present: scene.target,
+              correct_key: data.correct_key,
+              response: data.response ?? '',
+              rt: data.rt ?? '',
+              correct: data.correct,
+              status: lastStatus,
+              omission: data.omission,
+              false_alarm: data.false_alarm,
+              miss: data.miss
+            });
+          }
+        }
+      },
+
+      // Timeout-Hinweis nur nach 60 Sekunden
+      {
+        timeline: [
+          {
+            type: jsPsychHtmlButtonResponse,
+            stimulus: `
+              <div class="intro">
+                <h2>Die Bearbeitungszeit ist abgelaufen.</h2>
+                <p>Nach 60 Sekunden wurde dieser Versuch unterbrochen.</p>
+                <p><b>F</b> = Figur vorhanden</p>
+                <p><b>J</b> = Figur nicht vorhanden</p>
+                <p>Du kannst dasselbe Bild erneut bearbeiten.</p>
+              </div>
+            `,
+            choices: ['Bild erneut versuchen']
+          }
+        ],
+        conditional_function: () => lastStatus === 'timeout'
+      },
+
+      // Rückmeldung während der Übungsphase
+      {
+        timeline: [
+          {
+            type: jsPsychHtmlKeyboardResponse,
+            stimulus: () => {
+              const d = jsPsych.data.get()
+                .filter({ phase: 'practice' })
+                .last(1).values()[0];
+
+              return `<p style="font-size:1.5rem">
+                ${d.correct ? 'Richtig ✓' : 'Nicht richtig – beim nächsten Mal!'}
+              </p>`;
+            },
+            choices: 'NO_KEYS',
+            trial_duration: 750
+          }
+        ],
+        conditional_function: () =>
+          phase === 'practice' && lastStatus === 'valid'
+      }
+    ],
+
+    // Nur bei Timeout dasselbe Bild wiederholen
+    loop_function: () => lastStatus === 'timeout'
+  };
+
+  timeline.push(singleAttempt);
+}
   addSceneTrial(scenes[0],'clean','practice',0);
   addSceneTrial(scenes[1],'clean','practice',0);
   timeline.push({type:jsPsychHtmlKeyboardResponse,stimulus:'<h2>Jetzt beginnt die Testphase.</h2><p>F = Figur vorhanden · J = keine Figur</p><p>Leertaste drücken, um zu starten.</p>',choices:[' ']});
