@@ -1,16 +1,26 @@
 <!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Overlay und visuelle Aufmerksamkeit – Prototyp</title>
-  <link href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
-  <script src="https://unpkg.com/jspsych@8.3.0"></script>
-  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
-  <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
-  <script src="https://unpkg.com/@jspsych/plugin-preload@2.1.0"></script>
-  <script src="experiment.js" defer></script>
-</head>
-<body></body>
-</html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gaming und visuelle Aufmerksamkeit – Pilotprototyp</title>
+<link rel="stylesheet" href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css"><link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/jspsych@8.3.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
+<script src="https://unpkg.com/@jspsych/plugin-preload@2.1.0"></script>
+<script src="experiment.js" defer></script></head>
+<body><main id="onboarding" class="panel">
+<section id="info-section"><div class="eyebrow">Pilotprototyp · Version 3</div><h1>Gaming und visuelle Aufmerksamkeit</h1>
+<p>Vielen Dank für dein Interesse. In dieser Pilotversion untersuchen wir, wie unterschiedlich gestaltete Spielszenen und zusätzliche Bildschirmelemente mit der Geschwindigkeit und Genauigkeit visueller Entscheidungen zusammenhängen. Es werden kurze Bilder gezeigt, bei denen du entscheidest, ob eine bestimmte Figur vorhanden ist.</p>
+<h2>Was erwartet dich?</h2><p>Eine kurze Befragung, zwei Übungsdurchgänge und sechs Testdurchgänge. Verwende bitte einen Computer mit Tastatur und einen aktuellen Browser. Die Pilotversion dient nur zum Testen des Ablaufs; noch nicht zur wissenschaftlichen Auswertung.</p>
+<h2>Freiwilligkeit und Datenschutz in dieser Demo</h2><p>Die Teilnahme ist freiwillig. Du kannst vor der Abgabe der Ergebnisdatei jederzeit durch Schließen des Tabs abbrechen. Die Angaben und Reaktionsdaten werden <strong>nur in diesem Browser</strong> während der Sitzung verarbeitet. Am Ende kannst du freiwillig eine CSV-Datei auf deinem Gerät herunterladen. <strong>Diese Demo überträgt keine Antworten an eine Forschungsdatenbank.</strong> Beim Laden der Website und externer Bibliotheken können die beteiligten Hostinganbieter technische Verbindungsdaten verarbeiten.</p>
+<p>Du musst weder deinen richtigen Namen noch Kontaktinformationen angeben. Ein selbst gewähltes Pseudonym ist optional; bitte keinen echten Namen verwenden. Nach dem Experiment gibt es eine freiwillige Frage zu technischen Problemen oder äußeren Störungen. Für die spätere echte Studie benötigen wir noch eine vollständige Datenschutzinformation mit verantwortlicher Stelle, Kontakt, Aufbewahrungsfrist und Rückzugsmöglichkeiten.</p>
+<div class="notice"><strong>Wichtig:</strong> Dies ist ausdrücklich eine technische Demo, keine finale Teilnehmerinformation für eine echte Studie.</div>
+<form id="consent-form"><label class="consent"><input type="checkbox" id="consent" required> Ich bin mindestens 18 Jahre alt, habe die Informationen gelesen und stimme freiwillig der Teilnahme an diesem Pilotprototyp sowie der lokalen Verarbeitung meiner Angaben und Antworten zu.</label><div class="actions"><button type="submit">Einverstanden – zum Fragebogen</button></div></form></section>
+<section id="survey-section" hidden><div class="eyebrow">Schritt 2 von 2</div><h1>Kurzer Fragebogen</h1><p>Pflichtangaben sind mit * gekennzeichnet. Die Angaben helfen, spätere Unterschiede zwischen Versuchspersonen einzuordnen. Bitte keine persönlichen Namen oder Diagnosen eingeben.</p>
+<form id="survey-form"><div class="field"><label for="alias">Frei gewähltes Pseudonym (optional)</label><input id="alias" name="alias" maxlength="24" autocomplete="off" placeholder="z. B. Pixel42"><small>Keinen echten Namen verwenden. Für die Analyse wird zusätzlich eine zufällige ID erstellt.</small></div>
+<div class="field"><label for="gender">Geschlecht *</label><select id="gender" name="gender" required><option value="">Bitte auswählen</option><option value="m">Männlich</option><option value="w">Weiblich</option><option value="d">Divers</option><option value="keine_angabe">Keine Angabe</option></select></div>
+<div class="field"><label for="age">Alter in Jahren *</label><input id="age" name="age" type="number" min="18" max="100" step="1" required inputmode="numeric"></div>
+<div class="field"><label for="education">Höchster abgeschlossener Bildungsabschluss *</label><select id="education" name="education" required><option value="">Bitte auswählen</option><option value="kein">Kein Abschluss</option><option value="haupt_mittel">Haupt-/Mittelschulabschluss</option><option value="realschule">Mittlerer Schulabschluss</option><option value="abitur">(Fach-)Abitur / Matura</option><option value="ausbildung">Berufsausbildung</option><option value="hochschule">Hochschulabschluss</option><option value="anderer">Anderer Abschluss</option><option value="keine_angabe">Keine Angabe</option></select></div>
+<div class="field"><label for="hours">Durchschnittliche Gamingzeit (PC, Konsole und Smartphone zusammen) *</label><select id="hours" name="hours" required><option value="">Bitte auswählen</option><option value="0">Spiele nicht</option><option value="lt1">Weniger als 1 Stunde/Woche</option><option value="1_3">1–3 Stunden/Woche</option><option value="4_7">4–7 Stunden/Woche</option><option value="8_14">8–14 Stunden/Woche</option><option value="15_24">15–24 Stunden/Woche</option><option value="25plus">25 oder mehr Stunden/Woche</option></select></div>
+<fieldset><legend>Mit welchen Spielgenres hast du Erfahrung? (Mehrfachauswahl)</legend><div class="checks"><label><input type="checkbox" name="genres" value="fps"> FPS / Shooter</label><label><input type="checkbox" name="genres" value="rts"> RTS / Strategiespiele</label><label><input type="checkbox" name="genres" value="mmorpg"> MMORPG / MMO</label><label><input type="checkbox" name="genres" value="moba"> MOBA</label><label><input type="checkbox" name="genres" value="survival"> Survival / Sandbox</label><label><input type="checkbox" name="genres" value="simulation"> Simulation / Aufbau</label><label><input type="checkbox" name="genres" value="casual"> Casual / Mobile</label><label><input type="checkbox" name="genres" value="andere"> Andere</label><label><input type="checkbox" name="genres" value="keine"> Keine Erfahrung</label></div></fieldset>
+<div class="field"><label for="minecraft">Wie vertraut bist du mit Minecraft? *</label><select id="minecraft" name="minecraft" required><option value="">Bitte auswählen</option><option value="0">Überhaupt nicht</option><option value="1">Nur vom Sehen</option><option value="2">Gelegentlich gespielt</option><option value="3">Regelmäßig gespielt</option><option value="4">Sehr erfahren</option></select></div>
+<div class="actions"><button type="submit">Fragebogen abschließen und Experiment starten</button></div><p id="form-error" role="alert" class="error" hidden></p></form></section>
+</main><div id="jspsych-target" hidden></div></body></html>
